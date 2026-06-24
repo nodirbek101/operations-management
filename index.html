@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude's Teachings for OM — Frankfurt School</title>
+<style>
+  :root{
+    --fsblue:#003366; --fsblue2:#0a4d8c; --fsgold:#b48c28; --fsgold2:#d4ab4a;
+    --ink:#1d2733; --muted:#5a6573; --bg:#eef1f5; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{
+    font-family:-apple-system,"SF Pro Text",Segoe UI,Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  }
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; color:#fff; overflow:hidden;
+    background:linear-gradient(135deg,#002347 0%,#003366 45%,#0a4d8c 100%);
+    padding:52px 26px 64px;
+  }
+  .hero::before{ /* subtle diagonal grid pattern */
+    content:""; position:absolute; inset:0; opacity:.07;
+    background-image:
+      repeating-linear-gradient(60deg,#fff 0 1px,transparent 1px 56px),
+      repeating-linear-gradient(-60deg,#fff 0 1px,transparent 1px 56px);
+  }
+  .hero::after{ /* gold glow bottom-right */
+    content:""; position:absolute; right:-120px; bottom:-160px; width:420px; height:420px;
+    border-radius:50%; background:radial-gradient(circle,rgba(212,171,74,.35),transparent 70%);
+  }
+  .hero-in{position:relative; max-width:1060px; margin:0 auto; z-index:1;}
+  .kicker{
+    display:inline-block; font-size:12px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--fsgold2); font-weight:700; margin-bottom:14px;
+    border:1px solid rgba(212,171,74,.45); border-radius:20px; padding:5px 14px;
+    background:rgba(212,171,74,.08);
+  }
+  .hero h1{font-size:clamp(28px,4.5vw,42px); font-weight:800; letter-spacing:-.5px;}
+  .hero h1 .gold{color:var(--fsgold2);}
+  .hero p{margin-top:12px; max-width:680px; opacity:.88; font-size:15.5px;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:22px; margin-top:26px; font-size:13.5px;}
+  .hero-meta b{font-size:20px; display:block; color:var(--fsgold2);}
+  /* ---------- progress ---------- */
+  .progress-band{
+    max-width:1060px; margin:-30px auto 0; padding:0 18px; position:relative; z-index:2;
+  }
+  .progress-card{
+    background:var(--card); border-radius:14px; padding:16px 22px;
+    box-shadow:0 8px 28px rgba(0,35,71,.16); display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .ptrack{flex:1; min-width:220px; height:10px; border-radius:6px; background:#e3e8ef; overflow:hidden;}
+  .pfill{height:100%; width:14.3%; border-radius:6px;
+    background:linear-gradient(90deg,var(--fsgold),var(--fsgold2));}
+  .plabel{font-size:13.5px; color:var(--muted);} .plabel b{color:var(--fsblue);}
+  /* ---------- main grid ---------- */
+  .wrap{max-width:1060px; margin:30px auto 10px; padding:0 18px;}
+  .unit-head{
+    display:flex; align-items:baseline; gap:12px; margin:34px 0 14px;
+  }
+  .unit-head .ico{font-size:22px;}
+  .unit-head h2{font-size:17px; color:var(--fsblue); letter-spacing:.3px; white-space:nowrap;}
+  .unit-head .rule{flex:1; height:2px; background:linear-gradient(90deg,var(--fsgold) 0,transparent 100%); border-radius:2px;}
+  .unit-head .count{font-size:12px; color:var(--muted); white-space:nowrap;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px;}
+  .card{
+    background:var(--card); border-radius:14px; padding:18px 20px;
+    box-shadow:0 1px 4px rgba(0,0,0,.07);
+    border-top:4px solid var(--fsgold);
+    transition:transform .18s ease, box-shadow .18s ease;
+    display:flex; flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 26px rgba(0,35,71,.14);}
+  .card.soon{border-top-color:#c8cfd8; background:#fbfcfd;}
+  .card.soon:hover{transform:none; box-shadow:0 1px 4px rgba(0,0,0,.07);}
+  .card h3{font-size:15.5px; color:var(--fsblue); display:flex; align-items:center; gap:8px;}
+  .num{
+    font-size:11.5px; color:#fff; background:linear-gradient(135deg,var(--fsblue),var(--fsblue2));
+    border-radius:7px; padding:2px 9px; font-weight:700; flex-shrink:0;
+  }
+  .card.soon h3{color:#7d8794;} .card.soon .num{background:#aab2bd;}
+  .desc{font-size:12.5px; color:var(--muted); margin:9px 0 14px; line-height:1.55; flex:1;}
+  .links{display:flex; gap:8px; flex-wrap:wrap;}
+  .links a{
+    text-decoration:none; font-size:13px; font-weight:650; padding:7px 14px; border-radius:9px;
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .links a:hover{filter:brightness(.93); transform:translateY(-1px);}
+  .pdf{background:#fbeaea; color:#961e1e;}
+  .app{background:linear-gradient(135deg,var(--fsblue),var(--fsblue2)); color:#fff;}
+  .soonpill{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600;
+    padding:7px 14px; border-radius:9px; background:#eef1f5; color:#7d8794;
+  }
+  footer{text-align:center; color:var(--muted); font-size:12.5px; padding:34px 18px 28px;}
+  footer .dot{color:var(--fsgold); margin:0 6px;}
+  @media (max-width:640px){
+    .hero{padding:40px 18px 56px;}
+    .hero-meta{gap:16px;}
+    .grid{grid-template-columns:1fr;}
+    .unit-head h2{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <span class="kicker">Frankfurt School · Operations Management</span>
+    <h1>Claude's Teachings <span class="gold">for OM</span></h1>
+    <p>The whole course (Prof. Strohhecker, 14 lecture topics) rebuilt for self-study:
+       a written study guide and an interactive app for every topic —
+       intuition first, formulas second, every number verified in Python.</p>
+    <div class="hero-meta">
+      <span><b>14</b>topics</span>
+      <span><b>5</b>units</span>
+      <span><b>578</b>lecture slides covered</span>
+      <span><b>12</b>practice problems solved so far</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-band">
+  <div class="progress-card">
+    <span class="plabel"><b>Course progress</b></span>
+    <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+    <span class="plabel" id="plabel"></span>
+  </div>
+</div>
+
+<div class="wrap" id="content"></div>
+
+<footer>
+  Built by Claude <span class="dot">·</span> 📄 study guide for deep reading
+  <span class="dot">·</span> ⚙ interactive app to explore &amp; self-test
+  <span class="dot">·</span> greyed-out topics arrive in the next sessions
+</footer>
+
+<script>
+// [unit, number, title, description, ready?]
+const topics=[
+  ["1","01","Introduction to Operations Management","What OM is: matching supply with demand. Consumer utility (performance, fit, price, location, timing), inefficiencies, trade-offs and the efficient frontier.",true],
+  ["1","02","Introduction to Processes","Flow units, the three key metrics — inventory I, flow rate R, flow time T — measuring them from arrival/departure data, and Little's Law I = R·T.",true],
+  ["2","03","Process Analysis & Flow Diagrams","Process flow diagrams, processing time, capacity, bottlenecks, flow rate, utilization, cycle time, and idle time.",false],
+  ["2","04","Process Improvement","Measuring and improving process performance: labor productivity, costs of direct labor, line balancing, and off-loading the bottleneck.",false],
+  ["2","05","Process Analysis with Multiple Flow Units","Processes serving several products/customer types: demand mix, capacity with multiple flow units, finding the bottleneck when products share resources.",false],
+  ["2","06","Process Interruptions & Production Cycles","Setups, setup times, batching: cycle production, choosing batch sizes, capacity with setups, and the trade-off between inventory and capacity.",false],
+  ["3","07","Lean Operations & the Toyota Production System","The 7 wastes (muda), JIT, pull vs push, kanban, jidoka, heijunka, takt time, and what 'lean' really means.",false],
+  ["3","08","Quality & Statistical Process Control","Defects and variation: common vs assignable causes, process capability, control charts, six sigma, and the inspection problem.",false],
+  ["4","09","Service Systems with Patient Customers","Queueing with waiting customers: arrival/service variability, utilization, waiting-time formulas, pooling, and staffing decisions.",false],
+  ["4","10","Service Systems with Impatient Customers","Queueing with abandonment and blocking: the Erlang loss model, capacity decisions when customers don't wait.",false],
+  ["5","11","Introduction to Inventory Management","Why inventory exists, types of inventory, inventory costs (holding, ordering, stock-out), and inventory turns.",false],
+  ["5","12","Inventory with Steady Demand (EOQ)","The Economic Order Quantity model: trade-off between ordering and holding costs, optimal order size, robustness of EOQ.",false],
+  ["5","13","Inventory with Perishable Products (Newsvendor)","One-shot ordering under uncertain demand: overage vs underage costs, critical ratio, optimal service level.",false],
+  ["5","14","Inventory with Frequent Orders","Continuous-review ordering: reorder points, safety stock, service levels, lead-time demand.",false]
+];
+const units={
+  "1":{name:"Unit 1 — Fundamentals",ico:"🏭"},
+  "2":{name:"Unit 2 — Process Analysis & Improvement",ico:"⚙️"},
+  "3":{name:"Unit 3 — Lean & Quality",ico:"🎯"},
+  "4":{name:"Unit 4 — Service Systems",ico:"⏱"},
+  "5":{name:"Unit 5 — Inventory Management",ico:"📦"}
+};
+let html="", last="";
+topics.forEach(([unit,num,title,desc,ready])=>{
+  if(unit!==last){
+    if(last!=="")html+=`</div>`;
+    const n=topics.filter(t=>t[0]===unit).length;
+    const r=topics.filter(t=>t[0]===unit&&t[4]).length;
+    html+=`<div class="unit-head"><span class="ico">${units[unit].ico}</span>
+      <h2>${units[unit].name}</h2><span class="rule"></span>
+      <span class="count">${r}/${n} ready</span></div><div class="grid">`;
+    last=unit;
+  }
+  const links=ready
+    ?`<a class="pdf" href="Topic${num}/T${num}_StudyGuide.pdf">📄 Study Guide</a>
+      <a class="app" href="Topic${num}/T${num}_interactive.html">⚙ Interactive</a>`
+    :`<span class="soonpill">🔒 coming soon</span>`;
+  html+=`<div class="card${ready?'':' soon'}">
+    <h3><span class="num">T${parseInt(num)}</span>${title}</h3>
+    <div class="desc">${desc}</div>
+    <div class="links">${links}</div>
+  </div>`;
+});
+html+=`</div>`;
+document.getElementById('content').innerHTML=html;
+const done=topics.filter(t=>t[4]).length;
+document.getElementById('pfill').style.width=(done/topics.length*100)+"%";
+document.getElementById('plabel').innerHTML=`<b>${done} of ${topics.length}</b> topics ready — Unit 1 complete, Unit 2 next`;
+</script>
+</body>
+</html>

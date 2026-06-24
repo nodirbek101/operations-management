@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\input{../_template/preamble.tex}
+
+\title{\textbf{Topic 2 --- Introduction to Processes}\\
+\large Claude's Teachings for OM $\cdot$ Frankfurt School Operations Management}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{center}\small
+\textit{Covers lecture deck \texttt{OM\_T2\_ENG.pdf} (23 slides) completely, plus the
+official Practice Problems 2.1--2.7. Answers to self-checks are hidden ---
+select the white space to reveal them.}
+\end{center}
+
+\tableofcontents
+\bigskip
+
+%======================================================================
+\section{What is a Process?}
+
+\begin{intuition}
+Topic 1 said OM manages a transformation. Topic 2 zooms in on the thing doing
+the transforming: the \textbf{process}. A manager of any process asks two
+questions: \emph{Is my process performing well?} (this topic gives you the
+measuring instruments) and \emph{How can I make it better?} (Topics 3--6).
+You cannot improve what you cannot measure --- so measurement comes first.
+\end{intuition}
+
+\begin{definition*}
+A \textbf{process} is an activity (or set of activities) that accepts
+\emph{inputs} and produces \emph{outputs}, using \emph{resources} (employees,
+machines, rooms, \dots) to perform the activities. Processes can involve goods
+and/or services and can have multiple inputs and outputs.
+\end{definition*}
+
+\subsection{Diagramming a process}
+
+The standard picture (the lecture's radiology example):
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{figures/process_diagram.pdf}
+\end{center}
+
+\begin{itemize}[leftmargin=1.4em]
+  \item arrows \emph{into} the box: inputs flowing into the process;
+  \item arrows \emph{out of} the box: outputs flowing out;
+  \item the box itself: one or several resources transforming inputs into outputs.
+\end{itemize}
+
+%======================================================================
+\section{The Flow Unit}
+
+\begin{intuition}
+Before measuring anything you must decide \emph{what to count}. The
+\textbf{flow unit} is the thing that travels through the process: the patient
+through the radiology, the ring through the goldsmith's workshop, the litre of
+milk through the creamery. Choose it badly and every number you compute later
+is mush.
+\end{intuition}
+
+\begin{definition*}
+The \textbf{flow unit} is the basic unit that flows through the process: it
+starts as input, gets processed by at least one resource, and leaves as output.
+It is generally associated with the \emph{outputs} of the process.
+\end{definition*}
+
+The lecture's examples: therapist (sick person $\to$ healthy person; flow unit:
+\emph{person}), goldsmith (pearl + ring $\to$ pearl ring; flow unit: \emph{ring}
+or \emph{pearl ring}), creamery (milk $\to$ butter + buttermilk; flow unit:
+\emph{litre of milk} or \emph{kg of butter}).
+
+\begin{formulabox}
+\textbf{Guidelines for a suitable flow unit.} It \dots
+\begin{enumerate}[leftmargin=1.6em]
+  \item corresponds to \textbf{what you want to track and measure};
+  \item \textbf{remains fixed} throughout the process (don't mix kg and tons of
+        flour halfway through);
+  \item can be used to \textbf{measure and describe all activities} within the
+        process (minutes of workout is better than ``km run'' if the workout
+        also contains jumps).
+\end{enumerate}
+\end{formulabox}
+
+\begin{mistake}
+Switching flow units mid-analysis. If your input rate is in
+\emph{customers/hour} and your inventory is in \emph{orders}, no formula will
+connect them. Fix one flow unit first, express \emph{everything} in it.
+\end{mistake}
+
+%======================================================================
+\section{The Three Key Process Metrics: \texorpdfstring{$I$, $R$, $T$}{I, R, T}}
+
+\begin{formulabox}
+For one fixed flow unit:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Inventory} $I$ --- the \emph{number of flow units inside the
+  process} at a given moment. Unit: [flow units]. (In services, ``inventory''
+  is people --- nothing to do with a warehouse!)
+  \item \textbf{Flow rate} $R$ --- the rate at which flow units \emph{leave}
+  the process (= enter it, if the process is in dynamic equilibrium).
+  Unit: [flow units / time].
+  \item \textbf{Flow time} $T$ --- the \emph{total} time one flow unit spends
+  in the process, start to finish, including all waiting.
+  Unit: [time / flow unit].
+\end{itemize}
+\end{formulabox}
+
+Lecture's reference table:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Radiology & MBA program & Wine production \\
+\midrule
+Flow unit & patient & student & bottle \\
+Inventory $I$ & patients & students & bottles \\
+Flow rate $R$ & patients/day & students/year & bottles/quarter \\
+Flow time $T$ & days & years & quarters \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{mistake}
+``Flow time = processing time.'' No! Flow time includes \emph{waiting}. A
+patient who waits 50 minutes for a 10-minute X-ray has a flow time of 60
+minutes. (Topic 3 will separate the two.)
+\end{mistake}
+
+%======================================================================
+\section{Measuring the Metrics: the Radiomedicum Case}
+
+The lecture measures a radiology practice by writing down each patient's
+arrival and departure time:
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Patient & Arrival & Departure & Flow time \\
+\midrule
+1 & 07:35 & 08:50 & 1:15 \\
+2 & 07:45 & 10:05 & 2:20 \\
+3 & 08:10 & 10:10 & 2:00 \\
+4 & 09:30 & 11:15 & 1:45 \\
+5 & 10:15 & 10:30 & 0:15 \\
+6 & 10:30 & 13:35 & 3:05 \\
+7 & 11:05 & 13:15 & 2:10 \\
+8 & 12:35 & 15:05 & 2:30 \\
+9 & 14:30 & 18:10 & 3:40 \\
+10 & 14:35 & 15:45 & 1:10 \\
+11 & 14:40 & 17:20 & 2:40 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+\textbf{Average flow time $T$.} Each patient's flow time = departure $-$
+arrival (last column). Sum $= 1370$ min; average
+$T = 1370/11 = 124.55\ \text{min} = 2{:}04{:}33 \approx 2.08$ h/patient.
+
+\textbf{Average flow rate $R$.} The ``day'' runs from the first arrival (07:35)
+to the last departure (18:10), i.e.\ $10{:}35$ h $= 10.583$ h. Eleven patients
+were served:
+\[
+R = \frac{11\ \text{patients}}{10.583\ \text{h}} = 1.04\ \text{patients/h}.
+\]
+
+\textbf{Average inventory $I$.} Plot how many patients are inside at every
+moment (each arrival is $+1$, each departure $-1$):
+
+\begin{center}
+\includegraphics[width=0.8\linewidth]{figures/radiology_inventory.pdf}
+\end{center}
+
+Averaging this staircase \emph{weighted by time} gives $I = 2.16$ patients.
+That is tedious by hand --- which is exactly why the next section exists.
+\end{example}
+
+%======================================================================
+\section{Little's Law}
+
+\begin{intuition}
+Look at the three numbers we just measured:
+\[
+R \cdot T = 1.04\ \tfrac{\text{patients}}{\text{h}} \times 2.08\ \text{h}
+= 2.16\ \text{patients} = I.
+\]
+Not a coincidence --- it \emph{always} works. Intuition: while one patient
+walks through the process (which takes $T$), new patients keep arriving at rate
+$R$. By the time she leaves, $R\cdot T$ patients have come in behind her ---
+and they are all still inside. So the number inside \emph{is} $R \cdot T$.
+\end{intuition}
+
+\begin{formulabox}
+\textbf{Little's Law} (Little, 1961): in a stationary system, the long-term
+averages of inventory, flow rate and flow time satisfy
+\[
+\boxed{\,I = R \cdot T\,}
+\qquad
+\Longleftrightarrow \qquad
+T = \frac{I}{R}, \qquad R = \frac{I}{T}.
+\]
+Know one form, know all three: \emph{any two of the metrics determine the third.}
+\end{formulabox}
+
+\begin{center}
+\includegraphics[width=0.72\linewidth]{figures/littles_law.pdf}
+\end{center}
+
+Why it is remarkable (lecture slide 16):
+\begin{itemize}[leftmargin=1.4em]
+  \item it holds for \textbf{any distributions} of $R$ and $T$ --- no
+  assumptions about randomness needed;
+  \item it applies to \textbf{any system}, including \emph{systems within
+  systems} (the whole clinic, just the waiting room, just the X-ray machine);
+  \item the \textbf{only requirement}: the system must be in \textbf{dynamic
+  equilibrium} (stable) --- on average, input rate $=$ output rate, so the
+  process neither fills up nor drains over the period considered.
+\end{itemize}
+
+\begin{example}
+\textbf{Krones bottling line (lecture slide 21).} A filling-and-packaging line
+produces up to $81{,}000$ PET containers per hour; a container spends about
+10 minutes on the line. How many containers are work-in-process on average?
+\[
+I = R \cdot T = 81{,}000\ \tfrac{\text{containers}}{\text{h}}
+\times \tfrac{10}{60}\ \text{h}
+= 13{,}500\ \text{containers}.
+\]
+Note the unit discipline: $T$ must be converted to hours because $R$ is per
+hour. Always make the time units agree \emph{before} multiplying.
+\end{example}
+
+\begin{mistake}
+\textbf{Forgetting the equilibrium requirement.} If input rate $\neq$ output
+rate, inventory is growing or shrinking and $I = R\cdot T$ does \emph{not}
+apply (see Practice 2.7d). First check: is the system stable over the period?
+\end{mistake}
+
+\begin{mistake}
+\textbf{Mixing time units.} $R$ in customers/hour and $T$ in minutes gives
+nonsense. Convert first ($T = 10$ min $= \tfrac{1}{6}$ h), multiply second.
+\end{mistake}
+
+%======================================================================
+\section{Worked Practice Problems (official sheet)}
+
+Try each one yourself before peeking. All numbers verified in Python.
+
+\begin{selfcheck}
+\textbf{(2.2) Caf\'e Bauder.} Between 8:00 and 10:00, 10 customers arrive and
+stay 10, 15, 20, 11, 8, 12, 5, 18, 29, 32 minutes.
+(a) input rate? (b) output rate (all left by 10:00)? (c) average flow time?
+\hiddenanswer{(a) 10 customers / 2 h = 5 customers/h. (b) All 10 also left
+within the window, so output rate = 5 customers/h --- the caf\'e is in dynamic
+equilibrium over these two hours. (c) Average flow time = (10+15+20+11+8+12+5+18+29+32)/10
+= 160/10 = 16 minutes.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.3) Hammer GmbH --- estimating average inventory.}
+(a) Annual count: 26 drills this 31.12., 37 a year before.
+(b) Weekly counts in February: 58, 34, 49, 63 bottles.
+(c) Slow seller: 20 pieces on Jan 1; 4 sold just before midnight on March 1;
+16 left at year-end (no leap year).
+\hiddenanswer{(a) Two observations: average $\approx$ (37+26)/2 = 31.5 drills.
+(b) Four observations: (58+34+49+63)/4 = 51 bottles.
+(c) Time-weighted! Inventory was 20 for 60 days (Jan 1 -- Mar 1: 31+28+1) and 16
+for the remaining 305 days: $(20\cdot 60 + 16\cdot 305)/365 = 6080/365 \approx
+16.66$ pieces. A plain average of 20 and 16 (= 18) would be wrong because the
+two levels lasted very different lengths of time.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.4) DPD parcel shop.} Between 14:00 and 15:00, 180 customers arrive;
+on average 24 customers are in the store. How long does the average customer
+stay?
+\hiddenanswer{Little's Law, solved for $T$: $T = I/R = 24/180$ h $= 0.1\overline{3}$ h
+$= 8$ minutes.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.5) Glockenbrot tunnel furnace.} Throughput time 12 minutes; target
+4,000 rolls/hour. How many rolls must fit in the oven at once?
+\hiddenanswer{$I = R\cdot T = 4000 \tfrac{\text{rolls}}{\text{h}} \times
+\tfrac{12}{60}$ h $= 800$ rolls. Here Little's Law sizes a machine before it is
+even built --- the ``inventory'' is the oven's content.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.6) Club Med Bali.} Fully booked: average 800 guests; average stay 10
+days. (a) How many new guests arrive per day? (b) Guests spend 50\,\texteuro\ on
+day 1 and 30\,\texteuro\ on each further day. Next season the stay drops to 8
+days (still fully booked). How does revenue from extras change in \%?
+\hiddenanswer{(a) $R = I/T = 800/10 = 80$ guests/day. (b) Old: each guest spends
+$50 + 9\cdot30 = 320$\,\texteuro\ per stay; with 80 arrivals/day revenue is
+$80 \cdot 320 = 25{,}600$\,\texteuro/day. New: $R = 800/8 = 100$ arrivals/day,
+spend per stay $= 50 + 7\cdot 30 = 260$\,\texteuro, revenue $= 100\cdot 260 =
+26{,}000$\,\texteuro/day. Change: $+400/25{,}600 = +1.5625\%$. Shorter stays
+mean more first days (with the high 50\,\texteuro\ spend) --- revenue rises
+even though each guest spends less.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.7) Biopharma process in dynamic equilibrium.} Fill in the missing
+values: (a) input rate $= 12{,}500$ cm$^3$/h, inventory $= 48{,}000$ cm$^3$;
+(b) flow time $= 13$ h, output rate $= 3{,}750$ cm$^3$/h;
+(c) inventory $= 95{,}000$ cm$^3$, input rate $= 28{,}000$ cm$^3$/h;
+(d) input rate $= 15{,}000$ cm$^3$/h, output rate $= 14{,}000$ cm$^3$/h.
+\hiddenanswer{(a) Equilibrium $\Rightarrow$ output = input = 12{,}500 cm$^3$/h;
+$T = I/R = 48{,}000/12{,}500 = 3.84$ h.
+(b) Input = output = 3{,}750 cm$^3$/h; $I = R\cdot T = 3{,}750 \cdot 13 =
+48{,}750$ cm$^3$.
+(c) Output = 28{,}000 cm$^3$/h; $T = 95{,}000/28{,}000 \approx 3.39$ h.
+(d) Trick question: input $\neq$ output, so the system is NOT in dynamic
+equilibrium --- inventory grows by 1{,}000 cm$^3$ every hour and Little's Law
+cannot be applied. No missing value can be computed.}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(2.1) Drawing process flow diagrams.} Sketch car wash, organic egg
+production, and splitting-axe production as process flow diagrams with flow
+unit and rates.
+\hiddenanswer{Car wash: input dirty cars [cars/h] $\to$ [wash bay] $\to$ clean
+cars [cars/h]; flow unit: car. Egg farm: input feed/water [kg/day, L/day] $\to$
+[hens on the farm] $\to$ eggs [eggs/day] (+ manure as waste [kg/day]); flow
+unit: egg. Axe production: inputs steel [kg/day] and wood handles [pieces/day]
+$\to$ [forge \& assembly] $\to$ splitting axes [axes/day] (+ steel scrap
+[kg/day]); flow unit: axe. Pattern: box = resources, arrows = rates with
+per-time units, one fixed flow unit.}
+\end{selfcheck}
+
+%======================================================================
+\section{Summary --- the five learning objectives}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Flow unit}: pick what to count; keep it fixed; it must cover
+  all activities.
+  \item \textbf{Three metrics}: inventory $I$ [units], flow rate $R$
+  [units/time], flow time $T$ [time] --- know their units cold.
+  \item \textbf{Measurement}: average $T$ from arrival/departure data; average
+  $R$ = count/period; average $I$ is \emph{time-weighted}.
+  \item \textbf{Little's Law}: $I = R\cdot T$ --- any two metrics give the third;
+  distribution-free; works for systems within systems.
+  \item \textbf{Requirement}: dynamic equilibrium (input rate = output rate).
+  If the system is filling or draining, the law does not apply.
+\end{enumerate}
+
+\bigskip
+\begin{center}\small\itshape
+Next: Topic 3 --- Process Analysis: capacity, bottlenecks, utilization and cycle time.
+\end{center}
+
+\end{document}

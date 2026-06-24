@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T1 — Efficient Frontier &amp; Consumer Utility Explorer</title>
+<style>
+  :root{--fsblue:#003366;--fsgold:#b48c28;--red:#961e1e;--green:#145a32;--grey:#f5f6f8;}
+  *{box-sizing:border-box;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+  body{margin:0;background:#eef1f5;color:#1d2733;}
+  header{background:var(--fsblue);color:#fff;padding:18px 26px;}
+  header h1{margin:0;font-size:21px;} header p{margin:4px 0 0;opacity:.85;font-size:13px;}
+  header a{color:#ffd98a;}
+  .wrap{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .card.full{grid-column:1/-1;}
+  h2{font-size:16px;color:var(--fsblue);margin:0 0 10px;}
+  canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ec;border-radius:8px;cursor:crosshair;}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;font-size:13px;}
+  button{border:1px solid var(--fsblue);background:#fff;color:var(--fsblue);padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;}
+  button.active{background:var(--fsblue);color:#fff;}
+  .note{font-size:12.5px;color:#5a6573;margin-top:8px;line-height:1.55;}
+  code{background:var(--grey);padding:1px 5px;border-radius:4px;}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;}
+  .ok{background:#e6f4ec;color:var(--green);} .bad{background:#fbeaea;color:var(--red);}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;}
+  th,td{border:1px solid #e0e4ea;padding:5px 8px;text-align:center;}
+  th{background:var(--grey);color:var(--fsblue);}
+  details{margin:8px 0;border:1px solid #e0e4ea;border-radius:8px;padding:8px 12px;background:#fbfcfd;}
+  summary{cursor:pointer;font-weight:600;color:var(--fsblue);font-size:13.5px;}
+  details .sol{font-size:13.5px;line-height:1.6;margin-top:8px;}
+  .qitem{display:inline-block;margin:4px 6px 4px 0;}
+  .qitem select{padding:4px 6px;border-radius:6px;border:1px solid #c8cfd8;font-size:13px;}
+  .qlabel{font-weight:600;font-size:13px;margin-right:4px;}
+  .frm{background:#e6f0fb;border-left:4px solid var(--fsblue);padding:8px 12px;border-radius:6px;font-size:14px;margin:8px 0;}
+</style>
+<style>
+  /* ---------- design upgrade layer ---------- */
+  body{font-size:15px;}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+    background:rgba(0,35,71,.97);color:#fff;padding:10px 22px;
+    box-shadow:0 2px 10px rgba(0,35,71,.25);font-size:13.5px;flex-wrap:wrap;}
+  .topbar>a{color:#ffd98a;text-decoration:none;font-weight:650;}
+  .topbar>a:hover{text-decoration:underline;}
+  .topbar .ttl{font-weight:700;}
+  .topbar .jump{margin-left:auto;display:flex;gap:8px;}
+  .topbar .jump a{color:#cfe0f2;text-decoration:none;font-weight:600;padding:3px 11px;
+    border-radius:14px;background:rgba(255,255,255,.08);transition:background .15s ease;}
+  .topbar .jump a:hover{background:rgba(255,255,255,.2);}
+  header{background:linear-gradient(135deg,#002347,#003366 55%,#0a4d8c);
+    padding:28px 26px 32px;position:relative;overflow:hidden;}
+  header::before{content:"";position:absolute;inset:0;opacity:.07;background-image:
+    repeating-linear-gradient(60deg,#fff 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(-60deg,#fff 0 1px,transparent 1px 56px);}
+  header h1{font-size:25px;letter-spacing:-.3px;position:relative;}
+  header p{font-size:14px;position:relative;opacity:.9;}
+  .card{border-radius:14px;box-shadow:0 2px 10px rgba(0,35,71,.07);
+    border-top:3px solid var(--fsgold);scroll-margin-top:64px;
+    transition:box-shadow .18s ease;}
+  .card:hover{box-shadow:0 8px 24px rgba(0,35,71,.12);}
+  h2{font-size:17px;}
+  button{transition:all .15s ease;}
+  button:hover{background:var(--fsblue);color:#fff;}
+  button.active{background:linear-gradient(135deg,#003366,#0a4d8c);color:#fff;}
+  input[type=range]{accent-color:var(--fsgold);}
+  details{border-radius:10px;transition:background .15s ease;}
+  details:hover{background:#f3f6fa;}
+  details[open]{background:#f6f8fb;border-color:#c8d4e2;}
+  summary{list-style:none;display:flex;align-items:center;gap:8px;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸";color:var(--fsgold);font-size:15px;transition:transform .18s ease;}
+  details[open] summary::before{transform:rotate(90deg);}
+  .note{border-left:3px solid #e3e8ef;padding-left:10px;}
+  @media (max-width:760px){.wrap{grid-template-columns:1fr;}.topbar .jump{display:none;}
+    .card.full{grid-column:auto;}}
+  @media print{.topbar{display:none;}body{background:#fff;}
+    .card{box-shadow:none;border:1px solid #ddd;}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a href="../index.html">← Course home</a>
+  <span class="ttl">Topic 1 · Efficient Frontier &amp; Consumer Utility</span>
+  <span class="jump">
+    <a href="#sec1">Explorer</a><a href="#sec2">Utility tree</a><a href="#sec3">Input vs resource</a><a href="#sec4">Practice</a>
+  </span>
+</nav>
+<header>
+  <h1>Topic 1 · Efficient Frontier &amp; Consumer Utility Explorer</h1>
+  <p>Companion to <code>T01_StudyGuide.pdf</code>. Play with dominance, sort customer wishes, classify inputs vs resources, then solve the official practice problems.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 1. EFFICIENT FRONTIER EXPLORER ============ -->
+  <div class="card full" id="sec1">
+    <h2>1 · Efficient frontier explorer — click anywhere to add a firm</h2>
+    <div class="controls">
+      <span>Scenario:</span>
+      <button id="s0" class="active" onclick="setScn(0)">Restaurants (lecture)</button>
+      <button id="s1" onclick="setScn(1)">Hotels (Problem 1.2)</button>
+      <button id="s2" onclick="setScn(2)">Companies (Problem 1.1)</button>
+      <button onclick="resetScn()">↺ reset points</button>
+      <span id="effPill" class="pill ok"></span>
+    </div>
+    <canvas id="ef" width="1040" height="420"></canvas>
+    <p class="note" id="efNote"></p>
+  </div>
+
+  <!-- ============ 2. UTILITY TREE SORTER ============ -->
+  <div class="card" id="sec2">
+    <h2>2 · Sort the customer's wishes — utility tree</h2>
+    <div class="frm">Consumer Utility = <b>Consumption Utility</b> (Performance + Fit) − <b>Price</b> − <b>Inconveniences</b> (Location + Timing)</div>
+    <div id="utq"></div>
+    <div class="controls"><button onclick="gradeUT()">Check answers</button> <span id="utPill"></span></div>
+    <p class="note">Performance = objectively good · Fit = right <i>for me</i> · Location &amp; Timing are the two inconveniences.</p>
+  </div>
+
+  <!-- ============ 3. INPUT VS RESOURCE ============ -->
+  <div class="card" id="sec3">
+    <h2>3 · Input or resource? (hair salon, Problem 1.3)</h2>
+    <p class="note" style="margin-top:0">The test: <b>after one customer, is it still there for the next one?</b> Yes → resource. No → input (raw / auxiliary material or operating supply).</p>
+    <div id="irq"></div>
+    <div class="controls"><button onclick="gradeIR()">Check answers</button> <span id="irPill"></span></div>
+  </div>
+
+  <!-- ============ 4. PRACTICE PROBLEMS ============ -->
+  <div class="card full" id="sec4">
+    <h2>4 · Official practice problems — try first, then open the solution</h2>
+
+    <details><summary>Problem 1.1 — Which companies are on the efficient frontier?</summary>
+      <div class="sol">
+        Four companies on <b>product variety</b> (higher = better) vs <b>delivery lead time</b> (lower = better):
+        A (low variety, medium-low lead time), B (same variety as A, slightly longer lead time),
+        C (highest variety, lowest lead time), D (medium variety, longest lead time).<br><br>
+        <b>Step 1 — fix the preference direction per axis:</b> variety →, lead time ↓.<br>
+        <b>Step 2 — check dominance pair by pair:</b><br>
+        · A vs B: same variety, A has shorter lead time → <b>A dominates B</b>.<br>
+        · C vs D: C has more variety <i>and</i> shorter lead time → <b>C dominates D</b>.<br>
+        · C vs A: C has more variety <i>and</i> shorter lead time → <b>C dominates A</b> too.<br>
+        <b>Answer: only C is on the efficient frontier.</b> Everyone else is beaten on both dimensions at once.
+        (Switch the explorer above to the "Companies" scenario to see it.)
+      </div>
+    </details>
+
+    <details><summary>Problem 1.2 — Which hotel is NOT on the efficient frontier?</summary>
+      <div class="sol">
+        H1 ($100, ★2) · H2 ($250, ★5) · H3 ($200, ★4) · H4 ($150, ★2). Price ↓ better, reviews ↑ better.<br><br>
+        · H4 vs H1: same reviews (2), but H1 is $50 cheaper → <b>H1 dominates H4</b>.<br>
+        · H1 is cheapest → nobody can dominate it. H2 has the best reviews → nobody can dominate it.<br>
+        · H3: cheaper hotels (H1, H4) have worse reviews; the better-reviewed hotel (H2) is more expensive → undominated.<br>
+        <b>Answer: H4 is not on the frontier.</b> H1, H2, H3 are — each is the rational choice for a different taste/budget.
+      </div>
+    </details>
+
+    <details><summary>Problem 1.3 — Inputs vs resources at the hair salon</summary>
+      <div class="sol">
+        <table>
+          <tr><th>Factor</th><th>Classification</th><th>Why</th></tr>
+          <tr><td>Scissors</td><td><b>Resource</b></td><td>reused customer after customer</td></tr>
+          <tr><td>Water</td><td><b>Input — operating supply</b></td><td>consumed, not part of the hairstyle</td></tr>
+          <tr><td>Electricity</td><td><b>Input — operating supply</b></td><td>consumed per customer, then gone</td></tr>
+          <tr><td>Hairdryer</td><td><b>Resource</b></td><td>still there for the next customer</td></tr>
+          <tr><td>Receipt paper</td><td><b>Input — operating supply</b></td><td>consumed; not part of the output</td></tr>
+          <tr><td>Gel</td><td><b>Input — auxiliary material</b></td><td>becomes a (minor) part of the output</td></tr>
+          <tr><td>Comb</td><td><b>Resource</b></td><td>reused</td></tr>
+          <tr><td>Cut hair</td><td><b>Raw material / waste output</b></td><td>the customer's hair is what gets transformed; clippings leave as waste</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details><summary>Problem 1.4 — Which questions are NOT an operations manager's worry?</summary>
+      <div class="sol">
+        OM questions (all about the transformation and matching supply with demand): who are our customers ✔ ·
+        how much does daily demand fluctuate ✔ · what product do we offer ✔ · on what date do we supply ✔ ·
+        which technology do we use in production ✔ · how do we avoid waiting times ✔.<br><br>
+        <b>Not OM:</b> "How do we optimize corporate tax payments?" (finance/tax department) and
+        "How many stock options does the CEO get?" (corporate governance/compensation). Neither touches the
+        input→output transformation.
+      </div>
+    </details>
+
+    <details><summary>Problem 1.5 — Inputs, rates and units for three production processes</summary>
+      <div class="sol">
+        The pattern: every input/output <b>rate</b> needs a unit of the form <i>quantity per time</i>.
+        <table>
+          <tr><th>Process</th><th>Two inputs + rate units</th><th>Main output</th><th>Waste product</th></tr>
+          <tr><td>Potato pancakes (Christmas market)</td><td>potatoes [kg/h], frying oil [L/h]</td><td>pancakes [pancakes/h]</td><td>potato peels [kg/h]</td></tr>
+          <tr><td>Cheese production</td><td>milk [L/day], rennet [g/day]</td><td>cheese [kg/day]</td><td>whey [L/day]</td></tr>
+          <tr><td>Match production</td><td>wood [m³/day], head chemicals [kg/day]</td><td>matches [boxes/day]</td><td>wood shavings [kg/day]</td></tr>
+        </table>
+        Other sensible inputs (eggs, salt, energy, cardboard…) are fine — what's graded is the
+        <i>per-time unit</i> on every rate.
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<script>
+/* ================= 1. Efficient frontier explorer ================= */
+const scns=[
+ {name:"Restaurants",xl:"Cost performance [€/customer]",yl:"Avg wait time [min/customer]",
+  xBetter:"low",yBetter:"low",xmin:1.5,xmax:7.5,ymin:0,ymax:15,
+  pts:[["A",3.0,8],["B",5.5,2],["C",5.0,9],["D",2.5,12],["E",4.0,4],["F",6.5,1]],
+  note:"Both axes: lower is better → the frontier is the lower-left rim. C is dominated by E (cheaper AND faster). Moving a red firm to the frontier = overcoming inefficiency; sliding along the gold line = strategic trade-off; pushing the whole line down-left = innovation."},
+ {name:"Hotels",xl:"Price [$]",yl:"Reviews (1=worst … 5=best)",
+  xBetter:"low",yBetter:"high",xmin:50,xmax:300,ymin:0.5,ymax:5.5,
+  pts:[["H1",100,2],["H2",250,5],["H3",200,4],["H4",150,2]],
+  note:"Mixed directions: price lower-better, reviews higher-better → the frontier is the upper-left rim. H4 is dominated by H1 (same reviews, cheaper). This is Problem 1.2."},
+ {name:"Companies",xl:"Product variety",yl:"Delivery lead time",
+  xBetter:"high",yBetter:"low",xmin:1,xmax:5.5,ymin:1.5,ymax:10,
+  pts:[["A",2.0,5.2],["B",2.0,6.2],["C",4.3,3.2],["D",3.3,8.6]],
+  note:"Variety higher-better, lead time lower-better → frontier is the lower-right rim. C dominates everyone here: only C is efficient. This is Problem 1.1."}
+];
+let scn=0, pts=[];
+function setScn(i){scn=i;[0,1,2].forEach(j=>document.getElementById('s'+j).classList.toggle('active',j===i));resetScn();}
+function resetScn(){pts=scns[scn].pts.map(p=>p.slice());draw();}
+function better(a,b,dir){return dir==="low"? a<b : a>b;}
+function atLeast(a,b,dir){return dir==="low"? a<=b : a>=b;}
+function dominated(p){
+  const s=scns[scn];
+  return pts.some(q=>q!==p && atLeast(q[1],p[1],s.xBetter)&&atLeast(q[2],p[2],s.yBetter)
+      &&(better(q[1],p[1],s.xBetter)||better(q[2],p[2],s.yBetter)));
+}
+const cv=document.getElementById('ef'),ctx=cv.getContext('2d');
+const pad=60;
+function X(v){const s=scns[scn];return pad+(v-s.xmin)/(s.xmax-s.xmin)*(cv.width-2*pad);}
+function Y(v){const s=scns[scn];return cv.height-pad-(v-s.ymin)/(s.ymax-s.ymin)*(cv.height-2*pad);}
+function draw(){
+  const s=scns[scn];
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // axes + grid
+  ctx.strokeStyle="#e3e7ec";ctx.fillStyle="#5a6573";ctx.font="12px sans-serif";
+  for(let i=0;i<=5;i++){
+    const xv=s.xmin+i*(s.xmax-s.xmin)/5, yv=s.ymin+i*(s.ymax-s.ymin)/5;
+    ctx.beginPath();ctx.moveTo(X(xv),Y(s.ymin));ctx.lineTo(X(xv),Y(s.ymax));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(X(s.xmin),Y(yv));ctx.lineTo(X(s.xmax),Y(yv));ctx.stroke();
+    ctx.fillText(xv.toFixed(s.xmax>50?0:1),X(xv)-8,cv.height-pad+18);
+    ctx.fillText(yv.toFixed(s.ymax>50?0:1),pad-34,Y(yv)+4);
+  }
+  ctx.strokeStyle="#aab2bd";ctx.beginPath();ctx.moveTo(pad,Y(s.ymin));ctx.lineTo(X(s.xmax),Y(s.ymin));ctx.moveTo(pad,Y(s.ymin));ctx.lineTo(pad,Y(s.ymax));ctx.stroke();
+  ctx.fillStyle="#1d2733";ctx.font="13px sans-serif";
+  ctx.fillText(s.xl+(s.xBetter==="low"?"  (lower = better)":"  (higher = better)"),cv.width/2-140,cv.height-14);
+  ctx.save();ctx.translate(16,cv.height/2+120);ctx.rotate(-Math.PI/2);
+  ctx.fillText(s.yl+(s.yBetter==="low"?"  (lower = better)":"  (higher = better)"),0,0);ctx.restore();
+  // frontier line through efficient points, sorted by x
+  const eff=pts.filter(p=>!dominated(p)).slice().sort((a,b)=>a[1]-b[1]);
+  ctx.strokeStyle="#b48c28";ctx.lineWidth=2.4;ctx.beginPath();
+  eff.forEach((p,i)=>{i?ctx.lineTo(X(p[1]),Y(p[2])):ctx.moveTo(X(p[1]),Y(p[2]));});ctx.stroke();ctx.lineWidth=1;
+  // points
+  pts.forEach(p=>{
+    const dom=dominated(p);
+    ctx.fillStyle=dom?"#961e1e":"#003366";
+    ctx.beginPath();ctx.arc(X(p[1]),Y(p[2]),8,0,7);ctx.fill();
+    ctx.font="bold 13px sans-serif";ctx.fillText(p[0],X(p[1])+11,Y(p[2])-8);
+    if(dom){ctx.fillStyle="#961e1e";ctx.font="11px sans-serif";ctx.fillText("dominated",X(p[1])+11,Y(p[2])+6);}
+  });
+  document.getElementById('effPill').textContent=
+    `efficient: ${eff.map(p=>p[0]).join(", ")||"—"} · inefficient: ${pts.filter(p=>dominated(p)).map(p=>p[0]).join(", ")||"none"}`;
+  document.getElementById('efNote').textContent=s.note;
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),s=scns[scn];
+  const mx=(e.clientX-r.left)*cv.width/r.width, my=(e.clientY-r.top)*cv.height/r.height;
+  if(mx<pad||my>cv.height-pad)return;
+  const xv=s.xmin+(mx-pad)/(cv.width-2*pad)*(s.xmax-s.xmin);
+  const yv=s.ymin+(cv.height-pad-my)/(cv.height-2*pad)*(s.ymax-s.ymin);
+  pts.push(["N"+(pts.length+1),Math.round(xv*10)/10,Math.round(yv*10)/10]);
+  draw();
+});
+setScn(0);
+
+/* ================= 2. Utility tree sorter ================= */
+const utItems=[
+ ["Stone-oven pizza, crispy crust","Performance"],
+ ["Exactly the toppings you choose","Fit"],
+ ["9.90 € per pizza","Price"],
+ ["Delivered to your door","Location"],
+ ["In under 30 minutes","Timing"],
+ ["Hairdresser does the perm you asked for","Fit"],
+ ["Salon is right by the supermarket","Location"],
+ ["Short waiting time, no appointment","Timing"],
+ ["High-quality organic flour","Performance"]
+];
+const utCats=["Performance","Fit","Price","Location","Timing"];
+(function(){
+  let h="";
+  utItems.forEach((it,i)=>{
+    h+=`<div class="qitem" style="display:block;margin:6px 0"><span class="qlabel">${it[0]}</span>
+      <select id="ut${i}"><option value="">— choose —</option>${utCats.map(c=>`<option>${c}</option>`).join("")}</select>
+      <span id="utr${i}"></span></div>`;
+  });
+  document.getElementById('utq').innerHTML=h;
+})();
+function gradeUT(){
+  let ok=0;
+  utItems.forEach((it,i)=>{
+    const v=document.getElementById('ut'+i).value, r=document.getElementById('utr'+i);
+    if(v===it[1]){r.textContent="✔";r.style.color="#145a32";ok++;}
+    else{r.textContent="✘ → "+it[1];r.style.color="#961e1e";}
+  });
+  const p=document.getElementById('utPill');
+  p.className="pill "+(ok===utItems.length?"ok":"bad");
+  p.textContent=`${ok}/${utItems.length} correct`;
+}
+
+/* ================= 3. Input vs resource ================= */
+const irItems=[
+ ["Scissors","Resource"],["Water","Operating supply"],["Electricity","Operating supply"],
+ ["Hairdryer","Resource"],["Receipt paper","Operating supply"],["Gel","Auxiliary material"],
+ ["Comb","Resource"],["Customer's hair","Raw material"]
+];
+const irCats=["Resource","Raw material","Auxiliary material","Operating supply"];
+(function(){
+  let h="";
+  irItems.forEach((it,i)=>{
+    h+=`<div class="qitem" style="display:block;margin:6px 0"><span class="qlabel">${it[0]}</span>
+      <select id="ir${i}"><option value="">— choose —</option>${irCats.map(c=>`<option>${c}</option>`).join("")}</select>
+      <span id="irr${i}"></span></div>`;
+  });
+  document.getElementById('irq').innerHTML=h;
+})();
+function gradeIR(){
+  let ok=0;
+  irItems.forEach((it,i)=>{
+    const v=document.getElementById('ir'+i).value, r=document.getElementById('irr'+i);
+    if(v===it[1]){r.textContent="✔";r.style.color="#145a32";ok++;}
+    else{r.textContent="✘ → "+it[1];r.style.color="#961e1e";}
+  });
+  const p=document.getElementById('irPill');
+  p.className="pill "+(ok===irItems.length?"ok":"bad");
+  p.textContent=`${ok}/${irItems.length} correct`;
+}
+</script>
+</body>
+</html>

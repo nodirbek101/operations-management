@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\input{../_template/preamble.tex}
+
+\title{\textbf{Topic 1 --- Introduction to Operations Management}\\
+\large Claude's Teachings for OM $\cdot$ Frankfurt School Operations Management}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{center}\small
+\textit{Covers lecture deck \texttt{OM\_T1\_ENG.pdf} (24 slides) completely, plus the
+official Practice Problems 1.1--1.5. Read top to bottom; answers to self-checks are
+hidden --- select the white space to reveal them.}
+\end{center}
+
+\tableofcontents
+\bigskip
+
+%======================================================================
+\section{What is Operations Management?}
+
+\begin{intuition}
+Think of a pretzel bakery. Flour, water, salt, energy, and bakers' time go in;
+warm pretzels come out. \textbf{Operations Management (OM)} is the discipline of
+managing that ``in $\to$ out'' machinery --- not just once, but \emph{continuously,
+at the right speed}. The bakery doesn't want to bake 1{,}000 pretzels on a day
+when only 200 customers show up, nor 200 when 1{,}000 show up. The whole game is:
+\emph{make your output rate match what customers demand}.
+\end{intuition}
+
+\begin{definition*}
+Operations Management is managing the \textbf{transformation of an input rate
+into an output rate} (the \emph{supply rate}) in order to \textbf{match a demand
+rate} and make money (or achieve not-for-profit objectives).
+\end{definition*}
+
+\begin{center}
+\includegraphics[width=0.8\linewidth]{figures/transformation.pdf}
+\end{center}
+
+Three words in that definition deserve attention:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Rate.} Everything in OM is measured \emph{per unit of time}:
+  pretzels per hour, patients per day, haircuts per hour. A rate is a flow, not
+  a one-off quantity. (This idea returns in every later topic.)
+  \item \textbf{Transformation.} Inputs (materials, customers, information) are
+  converted into outputs by \emph{resources} (employees, ovens, machines, rooms).
+  \item \textbf{Match.} Supply that misses demand is expensive in both directions
+  --- see the next section.
+\end{itemize}
+
+\begin{example}
+\textbf{Ditsch (the lecture's pretzel case).} Ditsch has sold pretzels since 1919,
+runs 200+ shops, and promises ``always fresh''. Freshness makes the matching
+problem brutal: pretzels can't be stored until tomorrow. Every shop, every hour,
+must bake at roughly the rate customers walk in. That \emph{is} operations
+management --- the product is simple; the \emph{rate matching} is hard.
+\end{example}
+
+\subsection{Inputs vs.\ resources (you need this for Problem 1.3)}
+
+Both ``go into'' the process, but they play different roles:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Inputs (input factors)} are \emph{consumed or transformed} --- they
+  flow through and leave as part of the output (or as waste). Three sub-types:
+  \begin{itemize}
+    \item \textbf{Raw materials}: become a \emph{main} physical part of the output
+    (flour in bread; for a haircut, the customer's hair itself).
+    \item \textbf{Auxiliary materials}: become a \emph{minor} part of the output
+    (salt on the pretzel, gel in the hairstyle).
+    \item \textbf{Operating supplies}: consumed by the process but \emph{not} part
+    of the output (electricity, water for rinsing, receipt paper).
+  \end{itemize}
+  \item \textbf{Resources} are \emph{used but not consumed} --- they stay and serve
+  the next unit: the hairdresser, scissors, comb, hairdryer, the oven, the shop.
+\end{itemize}
+
+\begin{mistake}
+``Water and electricity are resources because the salon uses them every day.''
+No --- they are \emph{consumed per customer} and gone afterwards; that makes them
+\textbf{operating supplies} (inputs). The test is: \emph{after one unit is
+processed, is the factor still there to serve the next unit?} Scissors: yes
+$\Rightarrow$ resource. Electricity: no $\Rightarrow$ input.
+\end{mistake}
+
+\begin{selfcheck}
+(Practice 1.3) Classify for a hair salon: scissors, water, electricity,
+hairdryer, receipt paper, gel, comb, cut hair.
+\hiddenanswer{Resources: scissors, hairdryer, comb (reused customer after
+customer). Inputs: water and electricity = operating supplies; receipt paper =
+operating supply (consumed, not part of the hairstyle); gel = auxiliary material
+(small part of the output); cut hair = the raw material side of the
+transformation --- the customer's hair is what gets transformed, and the cut-off
+hair leaves as a waste output.}
+\end{selfcheck}
+
+\subsection{What an operations manager worries about (Problem 1.4)}
+
+OM questions are about \emph{demand, products, technology, timing, and waiting}:
+Who are our customers? How much does daily demand fluctuate? What product do we
+offer? When do we deliver? Which technology do we produce with? How do we avoid
+customer waiting?
+\textbf{Not} OM questions: optimizing corporate tax payments, the CEO's stock
+options --- those belong to finance/governance, not to the transformation process.
+
+%======================================================================
+\section{Matching Supply and Demand}
+
+\begin{intuition}
+There are only three possible situations, and two of them cost you money:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Situation & What you see & What it costs \\
+\midrule
+Supply $\approx$ Demand & shelves sell out just in time & \textbf{nothing --- the goal} \\
+Supply $>$ Demand & leftover pretzels at closing & waste, markdowns, idle staff \\
+Supply $<$ Demand & empty shelves, queues & lost sales, angry customers \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both failure modes hurt: oversupply destroys margin, undersupply destroys
+revenue \emph{and} goodwill. OM exists because demand moves around and supply
+is sluggish --- you constantly steer one toward the other.
+\end{intuition}
+
+\begin{example}
+A Ditsch shop bakes in batches of 50 pretzels, 20 minutes per batch.
+Morning rush demand is $\sim$150 pretzels/hour; afternoon lull is
+$\sim$40/hour. If the shop keeps baking 3 batches/hour (150/h) all day, in the
+afternoon it overshoots by 110 pretzels \emph{every hour} --- waste. If it bakes
+1 batch/hour all day, in the morning it undersupplies by 100/hour --- queues and
+lost sales. The operational answer is to \emph{change the production rate over
+the day} --- which requires flexible staffing, oven capacity, and good demand
+forecasts. Simple product, genuinely hard operations problem.
+\end{example}
+
+%======================================================================
+\section{Consumer Utility: What Customers Actually Want}
+
+\begin{intuition}
+Before you can run operations well, you must know \emph{what ``well'' means to
+the customer}. The lecture uses HairExpress (walk-in budget haircuts) and an
+organic flour mill. In both cases customers want a bundle of things --- and you
+can sort every wish into the same tree.
+\end{intuition}
+
+\begin{center}
+\includegraphics[width=0.82\linewidth]{figures/utility_tree.pdf}
+\end{center}
+
+\begin{formulabox}
+\textbf{Consumer utility} has three components:
+\[
+\text{Consumer Utility} \;=\;
+\underbrace{\text{Consumption Utility}}_{\text{Performance + Fit}}
+\;-\;\text{Price}\;-\;
+\underbrace{\text{Inconveniences}}_{\text{Location + Timing}}
+\]
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Performance}: how good the product/service objectively is
+  (quality of the haircut, quality of the flour, ``more is better up to a limit'').
+  \item \textbf{Fit}: how well it matches \emph{this} customer's individual
+  preferences (the hairstyle \emph{you} wanted; the flour type for \emph{your}
+  recipe).
+  \item \textbf{Price}: what you pay --- lower is better, all else equal.
+  \item \textbf{Location} (inconvenience): how far you must travel.
+  \item \textbf{Timing} (inconvenience): waiting time / lead time until you get it.
+\end{itemize}
+\end{formulabox}
+
+\begin{example}
+Map the lecture's two cases onto the tree.\\[2pt]
+\textbf{HairExpress customer}: short hair, dye, perm $\to$ \emph{performance};
+``styling according to individual preferences'' $\to$ \emph{fit};
+fair price $\to$ \emph{price}; a salon nearby $\to$ \emph{location};
+short waiting time $\to$ \emph{timing}.\\[2pt]
+\textbf{Mill-shop customer}: quantity \& quality of organic flour $\to$
+\emph{performance}; fit of product attributes with preferences $\to$ \emph{fit};
+fair price $\to$ \emph{price}; short distance $\to$ \emph{location};
+short lead time $\to$ \emph{timing}. Same tree, different industry --- that is the
+point: the framework is universal.
+\end{example}
+
+\begin{mistake}
+Confusing \textbf{performance} with \textbf{fit}. A Michelin-star meal has
+enormous performance, but if you wanted a quick cheap lunch it has terrible
+\emph{fit}. Performance is ``objectively good''; fit is ``right for me''.
+Exam questions like to test exactly this line.
+\end{mistake}
+
+\begin{selfcheck}
+A pizza delivery service advertises: ``Stone-oven pizza (1), exactly the
+toppings you choose (2), 9.90\,\texteuro{} (3), we deliver to your door (4), in under 30
+minutes (5).'' Assign each claim to a branch of the utility tree.
+\hiddenanswer{(1) performance --- objective quality; (2) fit --- individual
+preferences; (3) price; (4) location inconvenience removed --- they come to you;
+(5) timing inconvenience removed --- short lead time.}
+\end{selfcheck}
+
+%======================================================================
+\section{The Three Challenges of Operations Management}
+
+The lecture's restaurant case names the three jobs every operations manager has:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Identify and overcome inefficiencies} --- do the same thing with
+  less waste;
+  \item \textbf{Manage strategic trade-offs} --- choose \emph{where} on the
+  cost-vs-service spectrum to compete;
+  \item \textbf{Improve and innovate} --- shift what is possible altogether.
+\end{enumerate}
+The tool for thinking about all three on one picture is the
+\emph{efficient frontier}.
+
+%======================================================================
+\section{Trade-offs and the Efficient Frontier}
+
+\begin{intuition}
+Plot every restaurant in town on two axes the customer cares about: cost per
+customer (cheaper = better) and average waiting time (faster = better). Some
+restaurants are \emph{strictly worse} than others --- slower \emph{and} more
+expensive. No customer segment should choose them. The ones that are \emph{not}
+beaten on both dimensions at once form the outer rim of the achievable: the
+\textbf{efficient frontier}.
+\end{intuition}
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/efficient_frontier.pdf}
+\end{center}
+
+\begin{definition*}
+A firm is \textbf{dominated} if some other firm is at least as good on every
+dimension and strictly better on at least one. The \textbf{efficient frontier}
+is the set of non-dominated firms. A dominated firm is called
+\textbf{inefficient}.
+\end{definition*}
+
+How the three OM challenges look on this picture:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Overcoming inefficiency} = moving a dominated firm (C) onto the
+  frontier --- better on \emph{both} axes simultaneously, no trade-off needed,
+  ``free'' improvement by eliminating waste.
+  \item \textbf{Strategic trade-off} = moving \emph{along} the frontier: a fancy
+  restaurant accepts higher cost for great service; a fast-food place accepts
+  longer queues for rock-bottom cost. Neither is wrong --- they serve different
+  customers. On the frontier you cannot improve one dimension without
+  sacrificing the other.
+  \item \textbf{Innovation} = pushing the frontier itself outward: a new
+  technology or process design (think: online ordering, kitchen automation)
+  makes cost--service combinations possible that no one could reach before.
+\end{itemize}
+
+\begin{example}
+\textbf{(Practice 1.2, worked in full.)} Four hotels:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Hotel & Price & Reviews (1 = worst \dots\ 5 = best) \\
+\midrule
+H1 & \$100 & 2 \\
+H2 & \$250 & 5 \\
+H3 & \$200 & 4 \\
+H4 & \$150 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Lower price is better; higher review score is better. Check every pair for
+dominance:
+\begin{itemize}[leftmargin=1.4em]
+  \item Compare H4 (\$150, 2) with H1 (\$100, 2): H1 has the \emph{same} review
+  score but is \$50 \emph{cheaper} $\Rightarrow$ \textbf{H1 dominates H4}.
+  \item H1 (cheapest of all) cannot be dominated on price.
+  \item H2 (best reviews of all) cannot be dominated on reviews.
+  \item H3 (\$200, 4): is anyone both cheaper \emph{and} at least as well
+  reviewed? H1/H4 are cheaper but reviewed worse; H2 is better reviewed but more
+  expensive. No $\Rightarrow$ H3 is efficient.
+\end{itemize}
+\textbf{Answer: H4 is not on the efficient frontier} --- a customer wanting
+review-level 2 should always pick H1 and save \$50. H1, H2, H3 form the
+frontier (each one is the unbeaten choice for some taste).
+\end{example}
+
+\begin{mistake}
+\textbf{``The cheapest (or the best-quality) option is the efficient one.''}
+No --- \emph{every} non-dominated point is efficient. The frontier is a
+\emph{set}, usually containing several firms serving different segments.
+Efficiency says nothing about which position is most \emph{profitable}; it only
+says you are not wasting.
+\end{mistake}
+
+\begin{mistake}
+\textbf{Watch the axis direction.} In the restaurant/hotel charts, \emph{both}
+plotted quantities are ``lower is better'' or mixed (e.g.\ product variety:
+\emph{higher} is better; lead time: \emph{lower} is better). Always ask for each
+axis: which direction does the customer prefer? Dominance must be checked in
+\emph{preference} direction, not in raw numbers. This is the trap in
+Practice 1.1.
+\end{mistake}
+
+\begin{selfcheck}
+\textbf{(Practice 1.1.)} Four companies positioned on product variety
+(higher = better) and delivery lead time (lower = better):
+\begin{center}
+\includegraphics[width=0.55\linewidth]{figures/frontier_problem.pdf}
+\end{center}
+Which companies are on the efficient frontier? Why?
+\hiddenanswer{Only C is fully efficient, and A is the subtle case. Check
+dominance: B offers the same variety as A but a longer lead time, so A
+dominates B. D has less variety and a longer lead time than C, so C dominates
+D. Compare A and C: C has more variety AND a shorter lead time than A, so C
+dominates A as well. Result: C alone is undominated --- the efficient frontier
+here is just \{C\}. A, B, D are all inefficient. (If A's lead time were below
+C's, A would join the frontier --- always compare in preference direction.)}
+\end{selfcheck}
+
+\begin{selfcheck}
+\textbf{(Practice 1.5.)} For potato-pancake production at the Christmas market,
+cheese production, and match production: name two inputs each with input-rate
+units, and the units of the main output and one waste product.
+\hiddenanswer{Potato pancakes: potatoes [kg/h], frying oil [L/h]; output:
+pancakes [pancakes/h]; waste: potato peels [kg/h]. Cheese: milk [L/day], rennet
+[g/day]; output: cheese [kg/day]; waste: whey [L/day]. Matches: wood
+[m³/day], chemicals for heads [kg/day]; output: matches [boxes/day or
+matches/day]; waste: wood shavings/offcuts [kg/day]. Any sensible
+input/waste with a per-time unit counts --- the key is that every rate carries
+``units per time''.}
+\end{selfcheck}
+
+%======================================================================
+\section{Summary --- the five learning objectives}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Core of OM}: manage the transformation of input rates into an
+  output (supply) rate, using resources.
+  \item \textbf{Matching supply with demand} is the central goal; both
+  over- and under-supply are costly.
+  \item \textbf{Drivers of customer utility}: consumption utility
+  (performance + fit) minus price minus inconveniences (location + timing).
+  \item \textbf{Inefficiency \& the efficient frontier}: a firm is inefficient
+  iff it is dominated; the frontier is the set of undominated positions.
+  \item \textbf{Three starting points}: eliminate inefficiencies (move to the
+  frontier), choose your trade-off (move along it), innovate (push it outward).
+\end{enumerate}
+
+\bigskip
+\begin{center}\small\itshape
+Next: Topic 2 --- Processes, the three key metrics (I, R, T) and Little's Law.
+\end{center}
+
+\end{document}

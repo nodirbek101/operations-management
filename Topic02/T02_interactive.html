@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T2 — Little's Law Lab</title>
+<style>
+  :root{--fsblue:#003366;--fsgold:#b48c28;--red:#961e1e;--green:#145a32;--grey:#f5f6f8;}
+  *{box-sizing:border-box;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+  body{margin:0;background:#eef1f5;color:#1d2733;}
+  header{background:var(--fsblue);color:#fff;padding:18px 26px;}
+  header h1{margin:0;font-size:21px;} header p{margin:4px 0 0;opacity:.85;font-size:13px;}
+  header a{color:#ffd98a;}
+  .wrap{max-width:1080px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .card.full{grid-column:1/-1;}
+  h2{font-size:16px;color:var(--fsblue);margin:0 0 10px;}
+  canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ec;border-radius:8px;}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;font-size:13px;}
+  button{border:1px solid var(--fsblue);background:#fff;color:var(--fsblue);padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;}
+  button.active{background:var(--fsblue);color:#fff;}
+  .note{font-size:12.5px;color:#5a6573;margin-top:8px;line-height:1.55;}
+  code{background:var(--grey);padding:1px 5px;border-radius:4px;}
+  .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;}
+  .ok{background:#e6f4ec;color:var(--green);} .bad{background:#fbeaea;color:var(--red);}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;}
+  th,td{border:1px solid #e0e4ea;padding:4px 7px;text-align:center;}
+  th{background:var(--grey);color:var(--fsblue);}
+  details{margin:8px 0;border:1px solid #e0e4ea;border-radius:8px;padding:8px 12px;background:#fbfcfd;}
+  summary{cursor:pointer;font-weight:600;color:var(--fsblue);font-size:13.5px;}
+  details .sol{font-size:13.5px;line-height:1.6;margin-top:8px;}
+  .llgrid{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:14px;margin:10px 0;}
+  .llgrid input{padding:6px 8px;border:1px solid #c8cfd8;border-radius:6px;font-size:14px;width:100%;}
+  .llgrid select{padding:6px;border:1px solid #c8cfd8;border-radius:6px;font-size:13px;}
+  .result{background:#e6f0fb;border-left:4px solid var(--fsblue);padding:10px 14px;border-radius:6px;font-size:14.5px;margin-top:10px;line-height:1.6;}
+  input[type=range]{width:200px;}
+  .frm{background:#fdf3dc;border-left:4px solid var(--fsgold);padding:8px 12px;border-radius:6px;font-size:15px;margin:8px 0;text-align:center;font-weight:600;color:#1d2733;}
+</style>
+<style>
+  /* ---------- design upgrade layer ---------- */
+  body{font-size:15px;}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+    background:rgba(0,35,71,.97);color:#fff;padding:10px 22px;
+    box-shadow:0 2px 10px rgba(0,35,71,.25);font-size:13.5px;flex-wrap:wrap;}
+  .topbar>a{color:#ffd98a;text-decoration:none;font-weight:650;}
+  .topbar>a:hover{text-decoration:underline;}
+  .topbar .ttl{font-weight:700;}
+  .topbar .jump{margin-left:auto;display:flex;gap:8px;}
+  .topbar .jump a{color:#cfe0f2;text-decoration:none;font-weight:600;padding:3px 11px;
+    border-radius:14px;background:rgba(255,255,255,.08);transition:background .15s ease;}
+  .topbar .jump a:hover{background:rgba(255,255,255,.2);}
+  header{background:linear-gradient(135deg,#002347,#003366 55%,#0a4d8c);
+    padding:28px 26px 32px;position:relative;overflow:hidden;}
+  header::before{content:"";position:absolute;inset:0;opacity:.07;background-image:
+    repeating-linear-gradient(60deg,#fff 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(-60deg,#fff 0 1px,transparent 1px 56px);}
+  header h1{font-size:25px;letter-spacing:-.3px;position:relative;}
+  header p{font-size:14px;position:relative;opacity:.9;}
+  .card{border-radius:14px;box-shadow:0 2px 10px rgba(0,35,71,.07);
+    border-top:3px solid var(--fsgold);scroll-margin-top:64px;
+    transition:box-shadow .18s ease;}
+  .card:hover{box-shadow:0 8px 24px rgba(0,35,71,.12);}
+  h2{font-size:17px;}
+  button{transition:all .15s ease;}
+  button:hover{background:var(--fsblue);color:#fff;}
+  button.active{background:linear-gradient(135deg,#003366,#0a4d8c);color:#fff;}
+  input[type=range]{accent-color:var(--fsgold);}
+  details{border-radius:10px;transition:background .15s ease;}
+  details:hover{background:#f3f6fa;}
+  details[open]{background:#f6f8fb;border-color:#c8d4e2;}
+  summary{list-style:none;display:flex;align-items:center;gap:8px;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸";color:var(--fsgold);font-size:15px;transition:transform .18s ease;}
+  details[open] summary::before{transform:rotate(90deg);}
+  .note{border-left:3px solid #e3e8ef;padding-left:10px;}
+  @media (max-width:760px){.wrap{grid-template-columns:1fr;}.topbar .jump{display:none;}
+    .card.full{grid-column:auto;}}
+  @media print{.topbar{display:none;}body{background:#fff;}
+    .card{box-shadow:none;border:1px solid #ddd;}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a href="../index.html">← Course home</a>
+  <span class="ttl">Topic 2 · Little's Law Lab</span>
+  <span class="jump">
+    <a href="#sec1">Calculator</a><a href="#sec2">Equilibrium</a><a href="#sec3">Radiology day</a><a href="#sec4">Practice</a>
+  </span>
+</nav>
+<header>
+  <h1>Topic 2 · Little's Law Lab</h1>
+  <p>Companion to <code>T02_StudyGuide.pdf</code>. The whole topic in one identity: I = R · T.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 1. LITTLE'S LAW CALCULATOR ============ -->
+  <div class="card" id="sec1">
+    <h2>1 · Little's Law calculator — fill any two, leave one empty</h2>
+    <div class="frm">I [units] = R [units/time] × T [time]</div>
+    <div class="llgrid">
+      <b>I</b> <input id="llI" placeholder="inventory, e.g. 800" type="text"> <span>flow units</span>
+      <b>R</b> <input id="llR" placeholder="flow rate, e.g. 4000" type="text">
+      <select id="llRu"><option value="hour">per hour</option><option value="day">per day</option><option value="minute">per minute</option></select>
+      <b>T</b> <input id="llT" placeholder="flow time, e.g. 12" type="text">
+      <select id="llTu"><option value="minute">minutes</option><option value="hour" selected>hours</option><option value="day">days</option></select>
+    </div>
+    <div class="controls"><button onclick="solveLL()">Solve</button> <button onclick="clearLL()">clear</button></div>
+    <div class="result" id="llOut">Enter exactly two values, leave the third box empty, then hit <b>Solve</b>. Units are converted for you — but watch how the conversion is done.</div>
+    <p class="note">Examples to try: Krones line R=81000/h, T=10 min → I? · DPD shop I=24, R=180/h → T? · Glockenbrot oven R=4000/h, T=12 min → I?</p>
+  </div>
+
+  <!-- ============ 2. EQUILIBRIUM SIMULATOR ============ -->
+  <div class="card" id="sec2">
+    <h2>2 · Dynamic equilibrium — when does Little's Law hold?</h2>
+    <div class="controls">
+      input rate <input type="range" id="inR" min="0" max="20" step="1" value="10" oninput="simEq()"> <span id="inRv">10</span>/h
+    </div>
+    <div class="controls">
+      output rate <input type="range" id="outR" min="0" max="20" step="1" value="10" oninput="simEq()"> <span id="outRv">10</span>/h
+    </div>
+    <canvas id="eq" width="500" height="260"></canvas>
+    <p class="note" id="eqNote"></p>
+  </div>
+
+  <!-- ============ 3. RADIOLOGY DAY ============ -->
+  <div class="card full" id="sec3">
+    <h2>3 · The Radiomedicum day — where I = R·T comes from</h2>
+    <div class="controls">
+      <span>Drag the slider to walk through the day:</span>
+      <input type="range" id="clock" min="455" max="1090" step="5" value="455" oninput="drawDay()" style="width:340px">
+      <span id="clockv" class="pill ok"></span>
+    </div>
+    <canvas id="day" width="1040" height="330"></canvas>
+    <p class="note">Eleven patients, arrivals/departures exactly as in the lecture. The staircase is the inventory I(t): +1 at each arrival, −1 at each departure. Time-weighted average = <b>2.16 patients</b>; with R = 11/10.583 h = <b>1.04 patients/h</b> and T̄ = <b>2.08 h</b>: R·T = 1.04 × 2.08 = <b>2.16 = I</b>. ✓</p>
+  </div>
+
+  <!-- ============ 4. PRACTICE PROBLEMS ============ -->
+  <div class="card full" id="sec4">
+    <h2>4 · Official practice problems — try first, then open the solution</h2>
+
+    <details><summary>Problem 2.1 — Process flow diagrams (car wash, egg farm, axe production)</summary>
+      <div class="sol">
+        The recipe: <b>box</b> = resources doing the work · <b>arrows in</b> = input rates · <b>arrows out</b> = output rates · every rate has a <i>per-time</i> unit · one fixed flow unit.<br><br>
+        <b>Car wash:</b> dirty cars [cars/h] → [wash bay + staff] → clean cars [cars/h]. Flow unit: car.<br>
+        <b>Organic egg farm:</b> feed [kg/day], water [L/day] → [hens, henhouse] → eggs [eggs/day], waste: manure [kg/day]. Flow unit: egg.<br>
+        <b>Splitting axe production:</b> steel [kg/day], handles [pieces/day] → [forge &amp; assembly] → axes [axes/day], waste: steel scrap [kg/day]. Flow unit: axe.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.2 — Café Bauder (input rate, output rate, avg flow time)</summary>
+      <div class="sol">
+        10 customers arrive between 8:00 and 10:00, staying 10, 15, 20, 11, 8, 12, 5, 18, 29, 32 min.<br><br>
+        a) Input rate = 10 customers / 2 h = <b>5 customers/h</b>.<br>
+        b) All 10 left by 10:00 → output rate = 10 / 2 h = <b>5 customers/h</b> (dynamic equilibrium over the window).<br>
+        c) Average flow time = (10+15+20+11+8+12+5+18+29+32)/10 = 160/10 = <b>16 minutes</b>.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.3 — Hammer GmbH (estimating average inventory three ways)</summary>
+      <div class="sol">
+        a) Two annual counts: (37 + 26)/2 = <b>31.5 drills</b>.<br>
+        b) Four weekly counts: (58 + 34 + 49 + 63)/4 = <b>51 bottles</b>.<br>
+        c) <b>Time-weighted average!</b> 20 pieces for 60 days (Jan 1 → just before midnight Mar 1: 31 + 28 + 1), then 16 pieces for 305 days:
+        (20·60 + 16·305)/365 = 6080/365 ≈ <b>16.66 pieces</b>.<br>
+        ⚠ The naive (20+16)/2 = 18 is wrong — the two inventory levels lasted very different lengths of time.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.4 — DPD parcel shop (how long does a customer stay?)</summary>
+      <div class="sol">
+        Given R = 180 customers/h and I = 24 customers.<br>
+        T = I/R = 24/180 h = 0.1333 h = <b>8 minutes</b>.<br>
+        Classic Little's Law: no stopwatch needed — count people, count arrivals, divide.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.5 — Glockenbrot tunnel furnace (how big must the oven be?)</summary>
+      <div class="sol">
+        R = 4,000 rolls/h required, T = 12 min = 0.2 h throughput time.<br>
+        I = R·T = 4,000 × 0.2 = <b>800 rolls</b> must fit in the oven simultaneously.<br>
+        Little's Law used for <i>capacity sizing before the machine exists</i> — the "inventory" is the oven content.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.6 — Club Med Bali (arrivals per day + revenue change)</summary>
+      <div class="sol">
+        a) I = 800 guests, T = 10 days → R = I/T = <b>80 new guests per day</b>.<br><br>
+        b) Spending: 50 € on day 1, 30 € on each further day.<br>
+        Old season: per stay 50 + 9×30 = 320 €; daily revenue = 80 arrivals × 320 € = 25,600 €.<br>
+        New season (T = 8 days, still 800 guests): R = 800/8 = 100 arrivals/day; per stay 50 + 7×30 = 260 €; daily revenue = 100 × 260 = 26,000 €.<br>
+        Change: (26,000 − 25,600)/25,600 = <b>+1.5625 %</b>.<br>
+        Why up? Shorter stays → more arrivals → more high-spend <i>first days</i> in the mix.
+      </div>
+    </details>
+
+    <details><summary>Problem 2.7 — Biopharma process (find the missing values)</summary>
+      <div class="sol">
+        System in dynamic equilibrium ⇒ input rate = output rate = R, and I = R·T.<br><br>
+        a) R = 12,500 cm³/h (output = input); T = 48,000/12,500 = <b>3.84 h</b>.<br>
+        b) R = 3,750 cm³/h (input = output); I = 3,750 × 13 = <b>48,750 cm³</b>.<br>
+        c) Output = 28,000 cm³/h; T = 95,000/28,000 ≈ <b>3.39 h</b>.<br>
+        d) ⚠ Input (15,000) ≠ output (14,000) → <b>not in dynamic equilibrium</b>: inventory grows by 1,000 cm³ every hour, Little's Law does <i>not</i> apply, nothing can be computed. (Use the equilibrium simulator above to see this.)
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<script>
+/* ============ 1. Little's Law calculator ============ */
+function solveLL(){
+  const out=document.getElementById('llOut');
+  const vI=document.getElementById('llI').value.trim();
+  const vR=document.getElementById('llR').value.trim();
+  const vT=document.getElementById('llT').value.trim();
+  const perHr={hour:1,day:24,minute:1/60};                       // exact conversions, no rounded literals
+  const Ru=perHr[document.getElementById('llRu').value];        // divisor: entered rate -> per-hour
+  const Tu=perHr[document.getElementById('llTu').value];        // multiplier: entered time -> hours
+  const filled=[vI,vR,vT].filter(v=>v!=="").length;
+  if(filled!==2){out.innerHTML="<span style='color:var(--red)'>Please fill exactly two boxes and leave the third empty.</span>";return;}
+  const I=parseFloat(vI), R=parseFloat(vR)/Ru, T=parseFloat(vT)*Tu; // R per hour, T in hours
+  if(vI===""){
+    const res=R*T;
+    out.innerHTML=`<b>I = R·T</b> = ${fmt(R)} units/h × ${fmt(T)} h = <b>${fmt(res)} flow units</b> inside the process on average.`;
+  }else if(vT===""){
+    if(R===0){out.innerHTML="R = 0 → flow time undefined (nothing flows).";return;}
+    const res=I/R;
+    out.innerHTML=`<b>T = I/R</b> = ${fmt(I)} / ${fmt(R)} per h = <b>${fmt(res)} h = ${fmt(res*60)} min</b> average flow time.`;
+  }else{
+    if(T===0){out.innerHTML="T = 0 → flow rate undefined.";return;}
+    const res=I/T;
+    out.innerHTML=`<b>R = I/T</b> = ${fmt(I)} / ${fmt(T)} h = <b>${fmt(res)} units per hour</b> average flow rate.`;
+  }
+  out.innerHTML+=`<br><span style="font-size:12px;color:#5a6573">…valid only if the process is in dynamic equilibrium (input rate = output rate).</span>`;
+}
+function fmt(x){return Math.abs(x)>=1000?x.toLocaleString('en-US',{maximumFractionDigits:1}):(Math.round(x*10000)/10000+"");}
+function clearLL(){['llI','llR','llT'].forEach(id=>document.getElementById(id).value="");
+  document.getElementById('llOut').textContent="Cleared. Fill any two values.";}
+
+/* ============ 2. equilibrium simulator ============ */
+function simEq(){
+  const rin=+document.getElementById('inR').value, rout=+document.getElementById('outR').value;
+  document.getElementById('inRv').textContent=rin;
+  document.getElementById('outRv').textContent=rout;
+  const c=document.getElementById('eq'),x=c.getContext('2d');
+  const W=c.width,H=c.height,pad=40;
+  x.clearRect(0,0,W,H);
+  // simulate I(t) for 10 hours starting at I=20
+  let I=20;const pts=[];
+  for(let t=0;t<=10;t+=0.1){pts.push([t,Math.max(0,I)]);I+= (rin-rout)*0.1;}
+  const Imax=Math.max(40,...pts.map(p=>p[1]))*1.15;
+  const X=t=>pad+t/10*(W-2*pad), Y=v=>H-pad-v/Imax*(H-2*pad);
+  x.strokeStyle="#aab2bd";x.beginPath();x.moveTo(pad,Y(0));x.lineTo(W-pad,Y(0));x.moveTo(pad,Y(0));x.lineTo(pad,Y(Imax));x.stroke();
+  x.fillStyle="#5a6573";x.font="11px sans-serif";
+  for(let t=0;t<=10;t+=2)x.fillText(t+"h",X(t)-6,H-pad+15);
+  x.fillText("inventory I(t)",pad-30,14);
+  x.strokeStyle= rin===rout ? "#145a32" : "#961e1e";x.lineWidth=2.5;x.beginPath();
+  pts.forEach((p,i)=>{i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1]));});x.stroke();x.lineWidth=1;
+  const note=document.getElementById('eqNote');
+  if(rin===rout) note.innerHTML="<b style='color:var(--green)'>Dynamic equilibrium ✓</b> — input rate = output rate, inventory stays flat, Little's Law I = R·T applies.";
+  else if(rin>rout) note.innerHTML=`<b style='color:var(--red)'>Not in equilibrium ✗</b> — inventory grows by ${rin-rout} units every hour (this is Practice 2.7d!). Little's Law does not apply.`;
+  else note.innerHTML=`<b style='color:var(--red)'>Not in equilibrium ✗</b> — inventory drains by ${rout-rin} units/h until the process runs empty. Little's Law does not apply.`;
+}
+simEq();
+
+/* ============ 3. radiology day ============ */
+const arr=[455,465,490,570,615,630,665,755,870,875,880];        // minutes from 00:00
+const dep=[530,605,610,675,630,815,795,905,1090,945,1040];
+function hhmm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+function drawDay(){
+  const c=document.getElementById('day'),x=c.getContext('2d');
+  const W=c.width,H=c.height,pad=55;
+  const t0=440,t1=1105;
+  const now=+document.getElementById('clock').value;
+  const inside=arr.map((a,i)=>a<=now&&now<dep[i]);
+  document.getElementById('clockv').textContent=hhmm(now)+" — "+inside.filter(Boolean).length+" patient(s) inside";
+  const X=t=>pad+(t-t0)/(t1-t0)*(W-2*pad), Y=v=>H-pad-v/5.6*(H-2*pad);
+  x.clearRect(0,0,W,H);
+  x.strokeStyle="#e3e7ec";
+  for(let v=1;v<=5;v++){x.beginPath();x.moveTo(pad,Y(v));x.lineTo(W-pad,Y(v));x.stroke();}
+  x.strokeStyle="#aab2bd";x.beginPath();x.moveTo(pad,Y(0));x.lineTo(W-pad,Y(0));x.moveTo(pad,Y(0));x.lineTo(pad,Y(5.6));x.stroke();
+  x.fillStyle="#5a6573";x.font="11px sans-serif";
+  for(let h=8;h<=18;h++)x.fillText(h+":00",X(h*60)-12,H-pad+16);
+  for(let v=0;v<=5;v++)x.fillText(v,pad-16,Y(v)+4);
+  x.fillText("patients inside",pad-40,16);
+  // staircase
+  x.strokeStyle="#003366";x.lineWidth=2;x.beginPath();
+  let lastY=Y(0);x.moveTo(X(t0),Y(0));
+  const ev=[];arr.forEach(a=>ev.push([a,1]));dep.forEach(d=>ev.push([d,-1]));
+  ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  let n=0;
+  ev.forEach(([t,d])=>{x.lineTo(X(t),Y(n));n+=d;x.lineTo(X(t),Y(n));});
+  x.lineTo(X(t1),Y(0));x.stroke();x.lineWidth=1;
+  // average line
+  x.strokeStyle="#961e1e";x.setLineDash([6,4]);x.beginPath();x.moveTo(pad,Y(2.1575));x.lineTo(W-pad,Y(2.1575));x.stroke();x.setLineDash([]);
+  x.fillStyle="#961e1e";x.font="bold 11px sans-serif";x.fillText("average I = 2.16",W-pad-110,Y(2.1575)-6);
+  // now line
+  x.strokeStyle="#b48c28";x.lineWidth=2;x.beginPath();x.moveTo(X(now),Y(0));x.lineTo(X(now),Y(5.4));x.stroke();x.lineWidth=1;
+  // patient dots at bottom: green inside, grey else
+  arr.forEach((a,i)=>{
+    x.fillStyle=inside[i]?"#145a32":(now>=dep[i]?"#c8cfd8":"#e6f0fb");
+    x.strokeStyle="#5a6573";
+    x.beginPath();x.arc(pad+18+i*26,24,9,0,7);x.fill();x.stroke();
+    x.fillStyle=inside[i]?"#fff":"#1d2733";x.font="10px sans-serif";x.fillText(i+1,pad+15+i*26,27);
+  });
+  x.fillStyle="#5a6573";x.font="11px sans-serif";
+  x.fillText("patients: filled green = currently inside, grey = already left, light blue = not yet arrived",pad+310,27);
+}
+drawDay();
+</script>
+</body>
+</html>
